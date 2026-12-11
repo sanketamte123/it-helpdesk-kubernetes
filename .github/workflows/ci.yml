@@ -1,0 +1,29 @@
+
+name: IT Helpdesk CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build and Validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t it-helpdesk:${{ github.sha }} .
+
+      - name: Validate Python application
+        run: |
+          docker run --rm \
+            --entrypoint python \
+            it-helpdesk:${{ github.sha }} \
+            -c "import ast, pathlib; [ast.parse(p.read_text()) for p in pathlib.Path('app').rglob('*.py')]; print('Python syntax validation passed')"
