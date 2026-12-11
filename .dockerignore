@@ -1,0 +1,33 @@
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Git
+.git
+.github
+
+# Python temporary files
+__pycache__
+*.pyc
+.venv
+venv
+
+# Database backups
+*.dump
+*.sql
+*.bak
+
+# Docker exports and archives
+*.tar
+*.zip
+
+# Old project files
+app-phase2-backup-*/
+app/static/index-old.html
+*-backup-*
+*-before-*
+
+# Logs
+*.log

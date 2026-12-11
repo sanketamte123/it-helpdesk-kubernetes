@@ -31,5 +31,6 @@ Thumbs.db
 app-phase2-backup-*/
 *-backup-*
 *-before-*
-*-source.zipapp/static/index-old.html
+*-source.zip
+app/static/index-old.html
 *.zip
